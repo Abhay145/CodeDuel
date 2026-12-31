@@ -12,8 +12,24 @@ const socketToUser = new Map();
  * Register all socket event handlers on the given io instance.
  * @param {import('socket.io').Server} io
  */
-function registerSocketHandlers(io) {
+function registerSocketHandlers(io, { authenticated = false } = {}) {
+  if (process.env.NODE_ENV === "production" && !authenticated) throw Error("Use the authenticated Render entry point");
   io.on('connection', (socket) => {
+    // The combined Render server verifies Firebase at handshake time.
+    if (authenticated) {
+      socket.use(([event, payload], next) => {
+        const uid = socket.data.uid;
+        if (event === 'register') return next(payload === uid ? undefined : Error('Invalid identity'));
+        if (!payload || typeof payload !== 'object') return next(Error('Invalid payload'));
+        if (event === 'join-queue' || event === 'leave-queue') {
+          payload.userId = uid;
+          payload.rating = socket.data.rating;
+        }
+        if (event === 'send-challenge') payload.fromUserId = uid;
+        if (event === 'decline-challenge') payload.toUserId = uid;
+        next();
+      });
+    }
     console.log(`[socket] client connected: ${socket.id}`);
 
     // ── register ────────────────────────────────────────────────────────────

@@ -152,6 +152,7 @@ export default function FriendsPage() {
     if (!user) return;
 
     const socket = io(REALTIME_URL, {
+      auth: done => user.getIdToken().then(token => done({ token })).catch(() => done({})),
       transports: ['websocket'],
       reconnectionAttempts: 5
     });

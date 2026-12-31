@@ -25,8 +25,9 @@ function publicState(room) {
   };
 }
 
-function attachLiveRooms(server, origins) {
-  const io = new Server(server, { cors: { origin: origins } }).of("/live");
+function attachLiveRooms(server, origins, enqueue = enqueueMatchResult) {
+  const sockets = new Server(server, { cors: { origin: origins } });
+  const io = sockets.of("/live");
   function presence(id) {
     const online = new Set();
     for (const sid of io.adapter.rooms.get(channel(id)) || []) {
@@ -144,7 +145,7 @@ function attachLiveRooms(server, origins) {
     const winnerId = isDraw ? match.participantIds[0] : match.winnerId;
     const loserId = match.participantIds.find(p => p !== winnerId);
     const [a,b] = await db.getAll(...[winnerId, loserId].map(p => db.collection("users").doc(p)));
-    await enqueueMatchResult({
+    await enqueue({
       roomId: id, matchId: id, isDraw, matchType: match.matchType, winnerId, loserId,
       winnerRating: a.data()?.rating ?? 1000, loserRating: b.data()?.rating ?? 1000,
     });
@@ -186,6 +187,8 @@ function attachLiveRooms(server, origins) {
           if (room.status !== "active") throw Error("Match is not active");
           const { token } = input;
           if ((await auth.verifyIdToken(token)).uid !== uid) throw Error("Session expired");
+          if (process.env.NODE_ENV === "production" && !process.env.COMPILER_URL)
+            throw Error("Submissions are paused until the sandbox is configured.");
           const url = process.env.COMPILER_URL || "http://127.0.0.1:3000";
           const response = await fetch(url + "/submit", {
             method: "POST", signal: AbortSignal.timeout(55000),
@@ -206,7 +209,7 @@ function attachLiveRooms(server, origins) {
       io.to(channel(id)).emit("state", publicState(room));
     } catch { socket.emit("closed"); socket.disconnect(); }
   });
-  return { schedule };
+  return { schedule, io: sockets };
 }
 
 module.exports = { attachLiveRooms };

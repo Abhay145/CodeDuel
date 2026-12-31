@@ -64,7 +64,10 @@ export default function MatchmakingPage() {
   useEffect(() => {
     if (!user) return;
 
-    const socket = io(REALTIME_URL, { transports: ['websocket'] });
+    const socket = io(REALTIME_URL, {
+      auth: done => user.getIdToken().then(token => done({ token })).catch(() => done({})),
+      transports: ['websocket'],
+    });
     socketRef.current = socket;
 
     socket.on('connect', () => {
