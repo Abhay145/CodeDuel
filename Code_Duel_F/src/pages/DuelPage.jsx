@@ -837,7 +837,7 @@ export default function DuelPage() {
                 className="appearance-none bg-bg-panel border border-white/[0.05] rounded-lg text-white/70 font-mono-code text-[0.65rem] py-1 pl-3 pr-8 cursor-pointer outline-none hover:border-white/15 focus:border-brand-purple/40"
               >
                 <optgroup label="Scripting">
-                  {LANGUAGES.filter(l => ['python'].includes(l.id)).map(l => (
+                  {LANGUAGES.filter(l => ['javascript','python'].includes(l.id)).map(l => (
                     <option key={l.id} value={l.id}>{l.label}</option>
                   ))}
                 </optgroup>

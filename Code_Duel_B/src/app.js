@@ -73,6 +73,8 @@ app.use("/api/submissions",  submissionsRouter);
 app.use("/api/rooms",        roomsRouter);
 app.use("/api/matches",      matchesRouter);
 
+app.use("/api/compiler", require("./judge").router);
+
 // Fallback Route
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });

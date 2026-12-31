@@ -10,11 +10,10 @@
  */
 
 export const STARTER_TEMPLATES = {
-  javascript: `// JavaScript solution
-// Write your solution below
-
-function solution() {
-  // TODO
+  javascript: `// Return the answer as a number or string. No Node.js APIs.
+function solution(input) {
+  const values = input.trim().split(/\\s+/).map(Number);
+  // Write your solution here
 }
 `,
 

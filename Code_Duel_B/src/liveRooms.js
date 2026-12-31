@@ -178,7 +178,7 @@ function attachLiveRooms(server, origins, enqueue = enqueueMatchResult) {
           return ack({ ok: true });
         }
         if (action !== "submit" || judging || typeof input.code !== "string" ||
-            input.code.length > 50000 || !["cpp","python","c","java"].includes(input.language))
+            input.code.length > 50000 || !["cpp","python","c","java","javascript"].includes(input.language))
           throw Error("Invalid submission or submission in progress");
         judging = true;
         try {
@@ -187,16 +187,9 @@ function attachLiveRooms(server, origins, enqueue = enqueueMatchResult) {
           if (room.status !== "active") throw Error("Match is not active");
           const { token } = input;
           if ((await auth.verifyIdToken(token)).uid !== uid) throw Error("Session expired");
-          if (process.env.NODE_ENV === "production" && !process.env.COMPILER_URL)
-            throw Error("Submissions are paused until the sandbox is configured.");
-          const url = process.env.COMPILER_URL || "http://127.0.0.1:3000";
-          const response = await fetch(url + "/submit", {
-            method: "POST", signal: AbortSignal.timeout(55000),
-            headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-            body: JSON.stringify({ problemId: room.problemId, code: input.code, language: input.language }),
-          });
-          if (!response.ok) throw Error("Compiler unavailable");
-          const verdict = await response.json();
+          const verdict = await require("./judge").judge(uid, {
+            problemId: room.problemId, code: input.code, language: input.language,
+          }, true);
           await change(id, uid, action, input, verdict);
           ack({ ok: true, verdict });
         } finally { judging = false; }
