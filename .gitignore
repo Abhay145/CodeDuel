@@ -1,0 +1,16 @@
+
+.local-backup/
+.env
+.env.local
+*firebase-adminsdk*.json
+firebase-service-account.json
+
+.DS_Store
+.env.*
+!.env.example
+node_modules/
+dist/
+*.pem
+*.key
+*.log
+.vercel/
