@@ -127,6 +127,7 @@ export default function PracticePage() {
 
   // ── Real Run: calls /run on Compiler Server ──────────────────────
   const handleRun = useCallback(async () => {
+    if (!user) return navigate('/auth');
     if (!problem || isRunning) return;
 
     setIsRunning(true);
@@ -168,10 +169,11 @@ export default function PracticePage() {
     } finally {
       setIsRunning(false);
     }
-  }, [problem, code, user, COMPILER_URL, isRunning, lang]);
+  }, [navigate, problem, code, user, COMPILER_URL, isRunning, lang]);
 
   // ── Submit: calls /submit on Compiler Server ──────────────────────
   const handleSubmit = useCallback(async () => {
+    if (!user) return navigate('/auth');
     if (!problem || isSubmitting || isRunning) return;
 
     setIsSubmitting(true);
@@ -203,7 +205,7 @@ export default function PracticePage() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [problem, code, user, COMPILER_URL, isSubmitting, isRunning, lang]);
+  }, [navigate, problem, code, user, COMPILER_URL, isSubmitting, isRunning, lang]);
 
   const busy = isRunning || isSubmitting;
 
@@ -504,7 +506,7 @@ export default function PracticePage() {
                 className="appearance-none bg-bg-panel border border-white/[0.05] rounded-lg text-white/70 font-mono text-[0.65rem] py-1 pl-3 pr-8 cursor-pointer outline-none hover:border-white/15 focus:border-brand-purple/40"
               >
                 <optgroup label="Scripting">
-                  {LANGUAGES.filter(l => ['javascript','python'].includes(l.id)).map(l => (
+                  {LANGUAGES.filter(l => (import.meta.env.PROD ? ['javascript','python'] : ['python']).includes(l.id)).map(l => (
                     <option key={l.id} value={l.id}>{l.label}</option>
                   ))}
                 </optgroup>
@@ -522,7 +524,7 @@ export default function PracticePage() {
           {lang === 'java' && (
             <div className="bg-brand-amber/10 border-b border-brand-amber/20 px-4 py-1.5 flex items-center gap-2 text-[0.7rem] text-brand-amber font-sans select-none flex-shrink-0">
               <span className="font-extrabold bg-brand-amber/20 px-1.5 py-0.5 rounded border border-brand-amber/30 uppercase text-[0.55rem] shrink-0">Main Class Notice</span>
-              <span>Your entrypoint class must be named <strong>Main</strong> (e.g. <code>public class Main {'{ ... }'}</code>).</span>
+              <span>Your entrypoint class must be named <strong>Solution</strong> (e.g. <code>public class Solution {'{ ... }'}</code>).</span>
             </div>
           )}
 
