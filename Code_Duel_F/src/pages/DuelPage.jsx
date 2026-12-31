@@ -395,7 +395,7 @@ export default function DuelPage() {
   }, []);
 
   const handleLeaveMatch = async () => {
-    if (!room || !user) return;
+    if (!room || !user || !connected) return navigate('/clash', { replace: true });
     const confirmLeave = window.confirm("Are you sure you want to leave the match? Leaving will count as a surrender.");
     if (!confirmLeave) return;
 
@@ -659,7 +659,7 @@ export default function DuelPage() {
               onClick={handleLeaveMatch} 
               className="btn-danger py-1.5 px-3.5 text-xs flex items-center gap-1.5 shadow-none"
             >
-              Leave Match 🏳️
+              {room && connected ? 'Leave Match 🏳️' : 'Back to Clash Hub'}
             </button>
           </div>
         </div>

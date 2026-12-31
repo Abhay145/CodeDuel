@@ -176,7 +176,7 @@ export default function SubmissionsPage() {
           </div>
 
           <button
-            onClick={() => navigate('/duel')}
+            onClick={() => navigate('/clash')}
             className="btn-primary py-1.5 px-3.5 text-xs"
           >
             <Sword size={12} /> New Duel
@@ -310,7 +310,7 @@ export default function SubmissionsPage() {
                 </p>
               </div>
               {filter === 'All' && (
-                <button onClick={() => navigate('/duel')} className="btn-primary py-2 px-5 text-xs mt-2">
+                <button onClick={() => navigate('/clash')} className="btn-primary py-2 px-5 text-xs mt-2">
                   <Sword size={12} /> Start a Duel
                 </button>
               )}

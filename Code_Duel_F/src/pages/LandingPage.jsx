@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   Sword, Users, Code2, Trophy, Activity, ChevronDown,
-  User, TrendingUp, BarChart2, Eye, BookOpen,
+  User, TrendingUp, BarChart2, BookOpen,
   Terminal, Sparkles, Loader2
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -284,11 +284,11 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#fbfb7a] bg-[#fbfb7a]/5 border border-[#fbfb7a]/15 px-3.5 py-1.5 rounded-full mb-4 inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#fbfb7a] animate-ping" />Live Broadcast
+                <span className="w-1.5 h-1.5 rounded-full bg-[#fbfb7a] animate-ping" />Demo
               </span>
-              <h2 className="text-2xl md:text-4xl font-black tracking-[-1px] text-white mt-2">Spectate Active Duels</h2>
+              <h2 className="text-2xl md:text-4xl font-black tracking-[-1px] text-white mt-2">Sample Duels</h2>
             </div>
-            <p className="text-xs md:text-sm text-[#c9c7ba]/50 max-w-md">Watch real-time matches currently unfolding in the arena. Study the best programmers' live keyboard inputs, problem analysis, and speed.</p>
+            <p className="text-xs md:text-sm text-[#c9c7ba]/50 max-w-md">These examples show how duel progress looks. Open the Clash Hub to create or join a private room.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -321,8 +321,8 @@ export default function LandingPage() {
                     ))}
                   </div>
                 </div>
-                <button onClick={() => navigate('/duel', { state: { username: 'Spectator' } })} className="btn-outline w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2 border-[#c9c7ba]/10 bg-white/[0.005]">
-                  <Eye size={13} /> Spectate Duel
+                <button onClick={() => navigate('/clash')} className="btn-outline w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2 border-[#c9c7ba]/10 bg-white/[0.005]">
+                  Open Clash Hub
                 </button>
               </div>
             ))}

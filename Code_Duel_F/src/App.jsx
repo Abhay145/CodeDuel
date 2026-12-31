@@ -58,14 +58,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/duel"
-            element={
-              <ProtectedRoute>
-                <DuelPage />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/duel" element={<Navigate to="/clash" replace />} />
 
           <Route
             path="/submissions"
