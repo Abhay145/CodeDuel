@@ -634,10 +634,13 @@ export default function DuelPage() {
             >
               {editorFull ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
             </button>
-            <button 
+            {import.meta.env.VITE_LOBBY_ONLY === "true" && (
+            <span role="status" className="text-xs text-amber-300">Beta · Code execution paused</span>
+          )}
+          <button 
               id="run-btn" 
               onClick={handleRun} 
-              disabled={isRunning || !problem}
+              disabled={import.meta.env.VITE_LOBBY_ONLY === "true" || isRunning || !problem}
               className="btn-secondary py-1.5 px-3.5 text-xs"
             >
               <Play size={12} /> Run
@@ -645,7 +648,7 @@ export default function DuelPage() {
             <button 
               id="submit-btn" 
               onClick={handleSubmit}
-              disabled={isRunning || !problem || (roomId && (!connected || !timeLeft))}
+              disabled={import.meta.env.VITE_LOBBY_ONLY === "true" || isRunning || !problem || (roomId && (!connected || !timeLeft))}
               className="btn-primary py-1.5 px-3.5 text-xs shadow-none"
             >
               Submit ⚡

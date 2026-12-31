@@ -579,7 +579,7 @@ export default function ClashNowPage() {
                 </p>
                 <button
                   onClick={joinQueue}
-                  disabled={!connected || creatingRoom || joiningRoom}
+                  disabled={import.meta.env.VITE_LOBBY_ONLY === "true" || !connected || creatingRoom || joiningRoom}
                   className="w-full py-4 rounded-xl text-xs font-black uppercase tracking-widest text-white flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   style={{
                     background: 'linear-gradient(135deg, #9d1f15, #bd2e24)',
@@ -587,7 +587,7 @@ export default function ClashNowPage() {
                   }}
                 >
                   <Zap size={15} className="text-yellow-300" />
-                  FIND RANKED MATCH
+                  {import.meta.env.VITE_LOBBY_ONLY === "true" ? "Ranked play paused · Try Private Match" : "FIND RANKED MATCH"}
                 </button>
               </div>
             )}

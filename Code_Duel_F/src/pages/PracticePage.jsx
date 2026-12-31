@@ -292,10 +292,13 @@ export default function PracticePage() {
 
           <div className="h-4 w-px bg-white/10" />
 
+          {import.meta.env.VITE_LOBBY_ONLY === "true" && (
+            <span role="status" className="text-xs text-amber-300">Beta · Code execution paused</span>
+          )}
           <button
             id="run-btn"
             onClick={handleRun}
-            disabled={busy || !problem}
+            disabled={import.meta.env.VITE_LOBBY_ONLY === "true" || busy || !problem}
             className="btn-secondary py-1.5 px-3.5 text-xs flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isRunning ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
@@ -305,7 +308,7 @@ export default function PracticePage() {
           <button
             id="submit-btn"
             onClick={handleSubmit}
-            disabled={busy || !problem}
+            disabled={import.meta.env.VITE_LOBBY_ONLY === "true" || busy || !problem}
             className="btn-primary py-1.5 px-3.5 text-xs flex items-center gap-1.5 shadow-none disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isSubmitting ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
